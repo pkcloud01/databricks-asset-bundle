@@ -1,0 +1,14 @@
+# The main pipeline for databricks_asset_bundle_demo
+resources:
+  pipelines:
+    databricks_asset_bundle_demo_pipeline:
+      name: databricks_asset_bundle_demo_pipeline
+      catalog: workspace
+      schema: databricks_asset_bundle_demo_${bundle.target}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src

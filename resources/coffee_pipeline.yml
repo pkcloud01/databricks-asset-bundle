@@ -1,0 +1,14 @@
+# The main pipeline for databricks_asset_bundle_demo
+resources:
+  pipelines:
+    coffee_pipeline:
+      name: coffee_pipeline
+      catalog: workspace
+      schema: databricks_asset_bundle_demo_${bundle.target}
+      serverless: true
+      libraries:
+        - file:
+            path: ../src/coffee_pipeline.py
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
